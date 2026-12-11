@@ -1,0 +1,13 @@
+# Godot 4+ specific ignores
+.godot/
+.godot_export/
+
+# Exported builds
+builds/
+*.pck
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

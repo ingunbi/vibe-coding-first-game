@@ -1,0 +1,9 @@
+.godot/
+.godot_export/
+builds/
+*.pck
+__pycache__/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

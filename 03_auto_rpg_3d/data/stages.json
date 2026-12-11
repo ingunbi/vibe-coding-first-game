@@ -1,0 +1,14 @@
+{
+  "stages": [
+    {"stage": 1,  "name_ko": "1층 입구 회랑",   "name_en": "1F Entry Hall",       "mult": 1.00, "spawns": ["minion", "minion", "minion"]},
+    {"stage": 2,  "name_ko": "2층 횃불 복도",   "name_en": "2F Torch Corridor",   "mult": 1.15, "spawns": ["minion", "minion", "rogue"]},
+    {"stage": 3,  "name_ko": "3층 낡은 창고",   "name_en": "3F Old Storage",      "mult": 1.30, "spawns": ["minion", "rogue", "rogue"]},
+    {"stage": 4,  "name_ko": "4층 병영 터",     "name_en": "4F Guard Barracks",   "mult": 1.45, "spawns": ["minion", "rogue", "warrior"]},
+    {"stage": 5,  "name_ko": "5층 중간 관문",   "name_en": "5F Mid Gate",         "mult": 1.65, "spawns": ["rogue", "warrior", "mage"]},
+    {"stage": 6,  "name_ko": "6층 지하 서고",   "name_en": "6F Crypt Library",    "mult": 1.85, "spawns": ["rogue", "mage", "mage"]},
+    {"stage": 7,  "name_ko": "7층 철문 통로",   "name_en": "7F Iron Passage",     "mult": 2.05, "spawns": ["warrior", "warrior", "mage"]},
+    {"stage": 8,  "name_ko": "8층 어둠의 제단", "name_en": "8F Dark Altar",       "mult": 2.25, "spawns": ["rogue", "warrior", "mage", "mage"]},
+    {"stage": 9,  "name_ko": "9층 근위대실",   "name_en": "9F Royal Guardroom",  "mult": 2.50, "spawns": ["warrior", "warrior", "rogue", "mage"]},
+    {"stage": 10, "name_ko": "10층 군주의 방",  "name_en": "10F Lord's Chamber",  "mult": 1.00, "spawns": ["warrior", "mage", "boss"]}
+  ]
+}
