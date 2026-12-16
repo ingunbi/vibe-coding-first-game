@@ -65,6 +65,7 @@ func place_piece(cells: Array, origin: Vector2i, style_id: int) -> Dictionary:
 		if full:
 			full_cols.append(x)
 
+	# 가로와 세로 목록을 모두 만든 뒤에 칸을 비운다.
 	for y in full_rows:
 		for x in range(SIZE):
 			grid[y][x] = 0

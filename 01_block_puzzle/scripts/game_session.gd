@@ -46,7 +46,7 @@ func preview_clear_lines(origin: Vector2i) -> Dictionary:
 	if piece.is_empty() or not board.can_place(piece["cells"], origin):
 		return {"valid": false, "rows": [], "cols": []}
 
-	# Simulate filled cells without mutating board
+	# 보드는 그대로 두고 이번에 놓을 칸만 placed_set에 기억한다.
 	var placed_set := {}
 	for offset in piece["cells"]:
 		placed_set[origin + offset] = true

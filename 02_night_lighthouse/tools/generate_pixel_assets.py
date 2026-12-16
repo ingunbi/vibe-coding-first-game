@@ -155,14 +155,14 @@ def make_lighthouse_sheet(cmap: dict) -> Image.Image:
     for frame in range(2):
         ox = frame * 48
         lit = frame == 1
-        # Dome roof (y=6..18)
+        # Dome roof (y=6..17)
         for y in range(6, 18):
             half = max(1, int((y - 5) * 0.9))
             for x in range(24 - half, 24 + half + 1):
                 px[ox + x, y] = cmap["S"] if x < 24 else cmap["B"]
         px[ox + 24, 4] = cmap["M"]
         px[ox + 24, 5] = cmap["M"]
-        # Lantern glass room (y=18..30)
+        # Lantern glass room (y=18..29)
         for y in range(18, 30):
             for x in range(16, 33):
                 if x in (16, 20, 28, 32) or y in (18, 29):
@@ -174,12 +174,12 @@ def make_lighthouse_sheet(cmap: dict) -> Image.Image:
             for y in range(21, 27):
                 for x in range(21, 28):
                     px[ox + x, y] = cmap["M"]
-        # Gallery balcony (y=30..35)
+        # Gallery balcony (y=30..34)
         for y in range(30, 35):
             for x in range(12, 37):
                 if y == 34 or y == 30 or x % 4 == 0:
                     px[ox + x, y] = cmap["M"] if y == 34 else cmap["S"]
-        # Tapered tower body with horizontal stripes (y=35..92)
+        # Tapered tower body with horizontal stripes (y=35..91)
         for y in range(35, 92):
             t = (y - 35) / 57.0
             half = int(9 + t * 7)
@@ -196,12 +196,12 @@ def make_lighthouse_sheet(cmap: dict) -> Image.Image:
             for y in range(wy, wy + 5):
                 for x in range(22, 27):
                     px[ox + x, y] = cmap["L"] if lit else cmap["D"]
-        # Door at base (y=78..92)
+        # Door at base (y=78..91)
         for y in range(78, 92):
             for x in range(20, 29):
                 px[ox + x, y] = cmap["D"] if (x in (20, 28) or y == 78) else cmap["B"]
         px[ox + 26, 85] = cmap["L"]
-        # Stone base plinth (y=92..96)
+        # Stone base plinth (y=92..95)
         for y in range(92, 96):
             for x in range(6, 43):
                 px[ox + x, y] = cmap["S"] if y == 92 else cmap["B"]

@@ -44,6 +44,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_handle_key(event.keycode)
 
 func _handle_key(keycode: Key) -> void:
+	if keycode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN] and not session.board.is_inside(hover_cell):
+		hover_cell = Vector2i.ZERO
+		queue_redraw()
+		return
 	match keycode:
 		KEY_R:
 			_restart_game()
@@ -106,6 +110,10 @@ func _attempt_place(cell: Vector2i) -> void:
 			label += " (%d LINES!)" % res["cleared_lines"]
 		if res["streak"] >= 2:
 			label += " STREAK x%d" % res["streak"]
+	var w := ThemeDB.fallback_font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+	var right := BOARD_ORIGIN.x + Board.SIZE * CELL_SIZE - 8.0
+	popup_pos.x = clampf(popup_pos.x - w * 0.5, BOARD_ORIGIN.x + 8.0, right - w)
+	popup_pos.y = maxf(popup_pos.y, BOARD_ORIGIN.y + 54.0)
 	popups.append({"text": label, "pos": popup_pos, "timer": 0.9})
 	queue_redraw()
 
@@ -186,6 +194,11 @@ func _draw() -> void:
 				draw_rect(r, ghost_col)
 				draw_rect(r, Color(0.1, 0.1, 0.1), false, 2.0)
 
+				if not ok and session.board.get_cell(p) > 0:
+					for d in [Vector2(16, 16), Vector2(16, -16)]:
+						draw_line(r.get_center() - d, r.get_center() + d, Color.WHITE, 10.0, true)
+						draw_line(r.get_center() - d, r.get_center() + d, Color.BLACK, 5.0, true)
+
 	# 3-piece tray
 	for i in range(3):
 		var slot_rect := Rect2(Vector2(TRAY_ORIGIN.x - 16, TRAY_ORIGIN.y + i * TRAY_STEP_Y - 16), Vector2(230, 120))
@@ -212,6 +225,7 @@ func _draw() -> void:
 
 	# Score popups
 	for pop in popups:
+		draw_string_outline(font, pop["pos"], pop["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 5, Color.WHITE)
 		draw_string(font, pop["pos"], pop["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.10, 0.12, 0.16))
 
 	# Restart button

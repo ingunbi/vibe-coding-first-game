@@ -39,11 +39,15 @@ func _process(_delta: float) -> bool:
 			_main.state.step(0.15)
 		_main.popups = [{"world_pos": Vector3(0.4, 2.8, -1.8), "text": "CRIT -162!", "color": Color(1.0, 0.85, 0.25), "timer": 1.0}]
 		_main._sync_enemy_nodes()
-	elif _frames >= 11:
+	elif _frames == 11:
 		var img2 := root.get_texture().get_image()
 		var out_path2 := ProjectSettings.globalize_path("res://tests/preview_3d_boss.png")
 		img2.save_png(out_path2)
 		print("[PASS] captured 3D Boss ", img2.get_width(), "x", img2.get_height(), " -> ", out_path2)
+		_main.set_process(false)
+		for player in _main.sfx_players.values():
+			player.stop()
+	elif _frames >= 17:
 		quit(0)
 		return true
 	return false

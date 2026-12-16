@@ -1,24 +1,29 @@
-﻿# 프로젝트 1 (블록 퍼즐) 전체 자동 검증 스크립트
-param(
-    [string]$Godot = (Resolve-Path "$PSScriptRoot\..\..\..\..\tools\godot\Godot_v4.8-stable_win64_console.exe").Path
-)
+param([Parameter(Mandatory=$true)][string]$Godot)
 $proj = (Resolve-Path "$PSScriptRoot\..").Path
 $failed = 0
+$checks = [ordered]@{"test_board.gd" = 15; "test_session.gd" = 22}
 
-foreach ($script in @("res://tests/test_board.gd", "res://tests/test_session.gd")) {
-    Write-Host "`n>>> Running $script" -ForegroundColor Cyan
-    & $Godot --headless --path $proj --script $script
-    if ($LASTEXITCODE -ne 0) { $failed++ }
+foreach ($name in $checks.Keys) {
+    $script = "res://tests/$name"
+    Write-Host ">>> Running $script"
+    $log = & $Godot --headless --path $proj --script $script 2>&1
+    $code = $LASTEXITCODE
+    $log | ForEach-Object { Write-Host "$_" }
+    $summary = "Summary: passed=$($checks[$name]) failed=0"
+    if ($code -ne 0 -or $log -match 'ERROR:' -or $log -notcontains $summary) {
+        $failed++
+    }
 }
 
-Write-Host "`n>>> Main scene boot check" -ForegroundColor Cyan
-& $Godot --headless --path $proj --quit-after 3
-if ($LASTEXITCODE -ne 0) { $failed++ }
+Write-Host ">>> Main scene boot check"
+$log = & $Godot --headless --path $proj --quit-after 3 2>&1
+$code = $LASTEXITCODE
+$log | ForEach-Object { Write-Host "$_" }
+if ($code -ne 0 -or $log -match 'ERROR:') { $failed++ }
 
-if ($failed -eq 0) {
-    Write-Host "`nALL CHECKS PASSED" -ForegroundColor Green
-    exit 0
-} else {
-    Write-Host "`nFAILED CHECKS: $failed" -ForegroundColor Red
+if ($failed -gt 0) {
+    Write-Host "FAILED CHECKS: $failed"
     exit 1
 }
+Write-Host "ALL CHECKS PASSED"
+exit 0

@@ -4,8 +4,7 @@ const SAVE_PATH := "user://auto_rpg_save.json"
 
 var state := RpgState.new()
 var model_scenes: Dictionary = {}
-var sfx_streams: Dictionary = {}
-var sfx_player := AudioStreamPlayer.new()
+var sfx_players: Dictionary = {}
 
 var camera: Camera3D
 var camera_base_pos := Vector3(0.0, 8.8, 8.8)
@@ -19,6 +18,13 @@ var popups: Array = [] # [{world_pos, text, color, timer}]
 var hud_draw: Control
 
 func _ready() -> void:
+	var reason := state.data.validation_error()
+	if not reason.is_empty():
+		push_error(reason)
+		set_process(false)
+		set_process_unhandled_input(false)
+		get_tree().quit(1)
+		return
 	_setup_environment_and_camera()
 	_load_assets()
 	_spawn_dungeon()
@@ -60,9 +66,12 @@ func _setup_environment_and_camera() -> void:
 func _load_assets() -> void:
 	for key in ModelCatalog.MODELS:
 		model_scenes[key] = load(ModelCatalog.MODELS[key])
-	add_child(sfx_player)
 	for key in ModelCatalog.AUDIO:
-		sfx_streams[key] = load(ModelCatalog.AUDIO[key])
+		var player := AudioStreamPlayer.new()
+		player.stream = load(ModelCatalog.AUDIO[key])
+		player.volume_db = -6.0
+		add_child(player)
+		sfx_players[key] = player
 
 func _spawn_dungeon() -> void:
 	if model_scenes.has("dungeon_props") and model_scenes["dungeon_props"] != null:
@@ -86,9 +95,9 @@ func _setup_hud() -> void:
 	layer.add_child(hud_draw)
 
 func _play_sfx(key: String) -> void:
-	if sfx_streams.has(key) and sfx_streams[key] != null:
-		sfx_player.stream = sfx_streams[key]
-		sfx_player.play()
+	var player: AudioStreamPlayer = sfx_players.get(key)
+	if player != null and player.stream != null:
+		player.play()
 
 func _play_anim(anim: AnimationPlayer, anim_name: String) -> void:
 	if anim == null or not anim.has_animation(anim_name):
@@ -147,12 +156,11 @@ func _process(delta: float) -> void:
 
 	# Update hero transform & animation
 	hero_node.position = Vector3(state.hero_pos.x, 0.0, state.hero_pos.y)
-	for e in state.enemies:
-		if e["hp"] > 0.0:
-			var t := Vector3(e["pos"].x, 0.0, e["pos"].y)
-			if hero_node.position.distance_to(t) > 0.05:
-				hero_node.look_at(t, Vector3.UP, true)
-			break
+	if not state.hero_target.is_empty():
+		var pos: Vector2 = state.hero_target["pos"]
+		var t := Vector3(pos.x, 0.0, pos.y)
+		if hero_node.position.distance_to(t) > 0.05:
+			hero_node.look_at(t, Vector3.UP, true)
 	_play_anim(hero_anim, state.hero_state)
 	_sync_enemy_nodes()
 
@@ -182,6 +190,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_L:
 			state.lang = "ko" if state.lang == "en" else "en"
 		elif event.keycode == KEY_R:
+			for entry in enemy_nodes.values():
+				entry["root"].queue_free()
+			enemy_nodes.clear()
+			popups.clear()
+			shake_timer = 0.0
 			state = RpgState.new()
 			_sync_enemy_nodes()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -232,8 +245,13 @@ func _draw_hud() -> void:
 	for pop in popups:
 		if not camera.is_position_behind(pop["world_pos"]):
 			var sp := camera.unproject_position(pop["world_pos"])
-			hud_draw.draw_string(font, sp + Vector2(2, 2), pop["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(0.05, 0.05, 0.08, 0.95))
-			hud_draw.draw_string(font, sp, pop["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, pop["color"])
+			var shadow := Color(0.05, 0.05, 0.08, 0.95)
+			var text: String = pop["text"]
+			var align := HORIZONTAL_ALIGNMENT_LEFT
+			hud_draw.draw_string(font, sp + Vector2(2, 2),
+					text, align, -1, 24, shadow)
+			hud_draw.draw_string(font, sp, text, align,
+					-1, 24, pop["color"])
 
 	# Upgrades bar (bottom-right)
 	var keys := ["atk", "hp", "spd", "crit", "weapon"]
@@ -246,7 +264,13 @@ func _draw_hud() -> void:
 		hud_draw.draw_rect(rect, Color(0.95, 0.80, 0.32) if affordable else Color(0.35, 0.38, 0.46), false, 2.0 if affordable else 1.2)
 		var nm: String = def["name_en"] if state.lang == "en" else def["name_ko"]
 		hud_draw.draw_string(font, rect.position + Vector2(10, 22), "[%d] %s" % [i + 1, nm], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.95, 0.96, 0.98))
-		hud_draw.draw_string(font, rect.position + Vector2(10, 44), "Lv.%d  Cost %dG" % [state.upgrade_levels[uid], state.get_upgrade_cost(uid)], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.98, 0.84, 0.36) if affordable else Color(0.62, 0.65, 0.72))
+		var level: int = state.upgrade_levels[uid]
+		var price := "Lv.%d  MAX" % level
+		if level < int(def["max_level"]):
+			price = "Lv.%d  Cost %dG" % [level, state.get_upgrade_cost(uid)]
+		var ink := Color(0.98, 0.84, 0.36) if affordable else Color(0.62, 0.65, 0.72)
+		hud_draw.draw_string(font, rect.position + Vector2(10, 44),
+				price, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, ink)
 
 	if state.cleared_all:
 		hud_draw.draw_rect(Rect2(360, 260, 560, 140), Color(0.05, 0.07, 0.12, 0.92))

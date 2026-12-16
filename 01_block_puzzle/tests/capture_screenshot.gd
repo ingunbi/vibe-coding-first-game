@@ -8,6 +8,7 @@ func _init() -> void:
 	var packed := load("res://scenes/main.tscn") as PackedScene
 	_main = packed.instantiate()
 	root.add_child(_main)
+	_main.set_process_unhandled_input(false)
 
 	# 보기 좋은 중간 진행 상태를 재현(시드 고정)
 	_main.session = GameSession.new(2026)

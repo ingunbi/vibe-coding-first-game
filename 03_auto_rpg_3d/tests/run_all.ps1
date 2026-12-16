@@ -1,17 +1,22 @@
-﻿# 프로젝트 3 (3D 쿼터뷰 자동사냥 RPG) 전체 자동 검증 + 밸런스 시뮬레이션
+# Run Project 3 tests and verify the main 3D scene boots.
 param(
-    [string]$Godot = (Resolve-Path "$PSScriptRoot\..\..\..\..\tools\godot\Godot_v4.8-stable_win64_console.exe").Path
+    [Parameter(Mandatory=$true)][string]$Godot
 )
 $proj = (Resolve-Path "$PSScriptRoot\..").Path
 $failed = 0
 
 Write-Host "`n>>> Running res://tests/test_rpg.gd" -ForegroundColor Cyan
-& $Godot --headless --path $proj --script res://tests/test_rpg.gd
-if ($LASTEXITCODE -ne 0) { $failed++ }
+$result = & $Godot --headless --path $proj --script res://tests/test_rpg.gd 2>&1
+$code = $LASTEXITCODE
+$result | ForEach-Object { Write-Host "$_" }
+if ($code -ne 0 -or $result -match '(SCRIPT ERROR|ERROR):' -or
+    -not ($result -match '^Summary: passed=[1-9][0-9]+ failed=0$')) { $failed++ }
 
 Write-Host "`n>>> Main 3D scene boot check" -ForegroundColor Cyan
-& $Godot --headless --path $proj --quit-after 3
-if ($LASTEXITCODE -ne 0) { $failed++ }
+$result = & $Godot --headless --path $proj --quit-after 3 2>&1
+$code = $LASTEXITCODE
+$result | ForEach-Object { Write-Host "$_" }
+if ($code -ne 0 -or $result -match '(SCRIPT ERROR|ERROR):') { $failed++ }
 
 if ($failed -eq 0) {
     Write-Host "`nALL CHECKS PASSED" -ForegroundColor Green

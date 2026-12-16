@@ -69,7 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				state.reset()
 
 func _dist_to_screen(dist: float) -> Vector2:
-	# 0..100m maps smoothly from left pier (x=28, y=132) up the cliff stairs to lighthouse (x=268, y=96)
+	# 0..100m maps smoothly from left pier (x=24, y=134) up the cliff stairs to lighthouse (x=266, y=96)
 	var t := clampf(dist / LighthouseState.MAX_DIST, 0.0, 1.0)
 	var x := lerpf(24.0, 266.0, t)
 	var y := lerpf(134.0, 96.0, t)
@@ -146,7 +146,7 @@ func _draw() -> void:
 		var frame := (2 + (int(anim_time * 6.0) % 2)) if state.is_moving else (int(anim_time * 2.5) % 2)
 		var dst := Rect2(kp.x - 8, kp.y - 22, 16, 24)
 		if state.facing < 0:
-			dst = Rect2(kp.x + 8, kp.y - 22, -16, 24)
+			dst.size.x = -16
 		draw_texture_rect_region(tex_keeper, dst, Rect2(frame * 16, 0, 16, 24))
 
 	# 8. HUD (top-left lantern fuel bars, center distance, top-right match count, bottom dialogue box)

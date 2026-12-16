@@ -1,4 +1,4 @@
-"""Generate reproducible 16-bit retro WAV SFX for Night Sea Lighthouse (zero copyright risk)."""
+"""Generate reproducible 16-bit retro WAV SFX for Night Sea Lighthouse."""
 import math
 import random
 import struct

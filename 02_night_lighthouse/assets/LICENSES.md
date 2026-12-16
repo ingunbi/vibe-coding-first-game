@@ -13,4 +13,4 @@
 | `assets/audio/match.wav` | 효과음 (16-bit Mono WAV) | `tools/generate_audio.py` | 자체 제작 | 성냥 점화음 |
 | `assets/audio/note.wav` | 효과음 (16-bit Mono WAV) | `tools/generate_audio.py` | 자체 제작 | 쪽지 읽기음 |
 | `assets/audio/beacon_lit.wav` | 효과음 (16-bit Mono WAV) | `tools/generate_audio.py` | 자체 제작 | 등대 점등 화음 |
-| 기본 UI 글꼴 | 글꼴 | Godot 4.8 내장 기본 글꼴 | MIT (Godot) | 외부 유료 폰트 미사용 |
+| 기본 UI 글꼴 | 글꼴 | Godot 4.8 내장 기본 글꼴 | 엔진의 제3자 고지 확인 | 별도 글꼴 파일 없음 |

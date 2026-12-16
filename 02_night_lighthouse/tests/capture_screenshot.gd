@@ -1,36 +1,34 @@
 extends SceneTree
 
-var _frames := 0
-var _main: Node2D = null
-
 func _init() -> void:
-	var packed := load("res://scenes/main.tscn") as PackedScene
-	_main = packed.instantiate()
-	root.add_child(_main)
+	_capture.call_deferred()
 
-func _process(_delta: float) -> bool:
-	_frames += 1
-	if _frames == 1:
-		# Sample mid-climb moment reading Note 2 with warm lantern glow
-		_main.state.player_dist = 50.0
-		_main.state.fuel = 68.0
-		_main.state.matches = 3
-		_main.state.interact()
-		_main.queue_redraw()
-	elif _frames == 4:
+func _capture() -> void:
+	if DisplayServer.get_name() == "headless":
+		printerr("Screenshots need a display. Run without --headless.")
+		quit(1)
+		return
+	var main = load("res://scenes/main.tscn").instantiate()
+	root.add_child(main)
+	main.set_process(false)
+	# Follow the actual path so each pickup and checkpoint is reflected in the HUD.
+	for distance in [50.0, 94.0]:
+		for _metre in range(int(main.state.player_dist), int(distance)):
+			main.state.step(1.0, 1.0 / LighthouseState.MOVE_SPEED)
+		main.state.step(0.0, 0.0)
+		var expected := "note" if distance == 50.0 else "beacon_lit"
+		if main.state.interact() != expected:
+			printerr("Unexpected result at ", distance, "m")
+			quit(1)
+			return
+		main.queue_redraw()
+		await RenderingServer.frame_post_draw
+		var name := "preview_capture" if distance == 50.0 else "preview_lit"
+		var path := ProjectSettings.globalize_path("res://tests/%s.png" % name)
 		var img := root.get_texture().get_image()
-		var out_path := ProjectSettings.globalize_path("res://tests/preview_capture.png")
-		img.save_png(out_path)
-		print("[PASS] captured ", img.get_width(), "x", img.get_height(), " -> ", out_path)
-		# Also capture victory (lit lighthouse) shot!
-		_main.state.player_dist = 94.0
-		_main.state.interact()
-		_main.queue_redraw()
-	elif _frames == 7:
-		var img2 := root.get_texture().get_image()
-		var out_path2 := ProjectSettings.globalize_path("res://tests/preview_lit.png")
-		img2.save_png(out_path2)
-		print("[PASS] captured ", img2.get_width(), "x", img2.get_height(), " -> ", out_path2)
-		quit(0)
-		return true
-	return false
+		if img == null or img.save_png(path) != OK:
+			printerr("Could not save ", path)
+			quit(1)
+			return
+		print("[PASS] captured ", img.get_width(), "x", img.get_height(), " -> ", path)
+	quit(0)

@@ -19,6 +19,7 @@ var hero_hp: float = 120.0
 var hero_atk_cd: float = 0.0
 var hero_state: String = "Idle"
 
+var hero_target: Dictionary = {} # Same target for movement, attacks and the 3D model.
 var enemies: Array = [] # [{id, type, model, pos, hp, max_hp, atk, speed, gold, exp, atk_cd, scale, is_boss, state, hit_flash}]
 var _next_enemy_id: int = 1
 var total_kills: int = 0
@@ -29,7 +30,8 @@ func _init(seed_val: int = -1) -> void:
 		rng.seed = seed_val
 	else:
 		rng.randomize()
-	start_stage(1)
+	if data.validation_error().is_empty():
+		start_stage(1)
 
 func get_max_hp() -> float:
 	return 120.0 + (level - 1) * 18.0 + upgrade_levels["hp"] * 25.0
@@ -77,6 +79,7 @@ func start_stage(stage_num: int) -> void:
 	hero_hp = get_max_hp()
 	hero_atk_cd = 0.0
 	hero_state = "Idle"
+	hero_target = {}
 	enemies.clear()
 
 	var sdef: Dictionary = data.stages[stage - 1]
@@ -131,6 +134,7 @@ func step(delta: float) -> Array:
 			best_d = d
 			target = e
 
+	hero_target = target
 	if target.is_empty():
 		# Stage cleared!
 		events.append({"type": "stage_clear", "stage": stage})

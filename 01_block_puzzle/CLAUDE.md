@@ -4,14 +4,14 @@
 
 ## 1. 환경과 버전
 - 엔진: **Godot 4.8 (GDScript)** — Godot 3 문법(`KinematicBody2D`, `PoolStringArray`, `yield`, `connect("sig", self, "fn")`)을 절대 쓰지 않는다.
-- 콘솔 실행 파일 경로(Windows): `../../../tools/godot/Godot_v4.8-stable_win64_console.exe`
+- PowerShell에서 내 PC의 경로 설정: `$Godot = 'C:\tools\godot\Godot_v4.8-stable_win64_console.exe'`
 - 전체 자동 검증 명령:
   ```powershell
-  powershell -ExecutionPolicy Bypass -File tests\run_all.ps1
+  powershell -ExecutionPolicy Bypass -File tests\run_all.ps1 -Godot $Godot
   ```
 - 화면 캡처 검증 명령:
   ```powershell
-  ..\..\..\tools\godot\Godot_v4.8-stable_win64_console.exe --path . --script res://tests/capture_screenshot.gd
+  & $Godot --path . --script res://tests/capture_screenshot.gd
   ```
 - Godot 4.8이 생성하는 `*.gd.uid` 파일은 지우지 않고 Git에 함께 커밋한다.
 
