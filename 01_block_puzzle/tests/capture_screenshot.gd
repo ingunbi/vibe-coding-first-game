@@ -1,6 +1,6 @@
 extends SceneTree
 
-# 실제 메인 씬을 띄워 샘플 배치를 만든 뒤 스크린숏(tests/preview_capture.png)을 저장하고 종료한다.
+# 메인 씬을 띄워 샘플 배치를 찍고 종료한다.
 var _frames := 0
 var _main: Node2D = null
 
@@ -29,6 +29,8 @@ func _init() -> void:
 func _process(_delta: float) -> bool:
 	_frames += 1
 	if _frames == 1:
+		_main.set_process_unhandled_input(false)
+		_main.hover_cell = Vector2i(7, 6)
 		# _ready()가 best_score를 파일에서 읽어 덮어쓴 뒤 샘플 점수를 반영한다.
 		_main.session.best_score = 185
 		_main.queue_redraw()
