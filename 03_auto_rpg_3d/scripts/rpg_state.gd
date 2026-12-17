@@ -81,6 +81,9 @@ func start_stage(stage_num: int) -> void:
 	hero_state = "Idle"
 	hero_target = {}
 	enemies.clear()
+	# Loading a completed run restores the victory screen without spawning enemies.
+	if cleared_all:
+		return
 
 	var sdef: Dictionary = data.stages[stage - 1]
 	var mult: float = float(sdef["mult"])

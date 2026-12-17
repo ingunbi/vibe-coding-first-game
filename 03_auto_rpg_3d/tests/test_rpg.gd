@@ -50,7 +50,7 @@ func _test_upgrades_and_offline_save() -> void:
 	var saved := st.to_save_dict()
 	var st2 := RpgState.new(100)
 	st2.load_save_dict(saved)
-	_assert_eq(st2.upgrade_levels["atk"], 1, "save/load preserves upgrade levels")
+	_assert_true(st2.upgrade_levels["atk"] == 1 and not st2.enemies.is_empty(), "save/load preserves upgrades and restores enemies in an unfinished run")
 
 func _test_10_stage_balance_simulation() -> void:
 	# Simulate an auto-player buying affordable upgrades in priority order until clearing Stage 10
@@ -79,5 +79,8 @@ func _test_10_stage_balance_simulation() -> void:
 	print("  [SPLIT] stage5_seconds=", snappedf(stage5_secs, 0.1), " stage5_defeats=", stage5_defeats, " total_seconds=", snappedf(st.elapsed_time, 0.1))
 	var mins := st.elapsed_time / 60.0
 	print("  [BALANCE] cleared=", st.cleared_all, " time=", snappedf(mins, 0.1), "min kills=", st.total_kills, " lv=", st.level, " defeats=", defeats)
-	_assert_eq(st.cleared_all, true, "balance sim clears all 10 stages including Dungeon Lord")
+	var restored := RpgState.new(2026)
+	restored.load_save_dict(st.to_save_dict())
+	var still_cleared := restored.cleared_all and restored.stage == 10 and restored.enemies.is_empty()
+	_assert_true(st.cleared_all and still_cleared, "balance sim clears all 10 stages including Dungeon Lord")
 	_assert_true(mins >= 1.0 and mins <= 35.0, "clear time within target range (" + str(snappedf(mins, 0.1)) + " min)")
