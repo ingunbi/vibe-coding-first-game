@@ -4,7 +4,7 @@
 
 ## 책 41쪽의 실습 기준
 
-책의 기준 커밋은 [8e109e6](https://github.com/ingunbi/vibe-coding-first-game/commit/8e109e6454d32aaa6bb0ddc2afdb851e4245bb50)입니다. [기준 소스 ZIP](https://github.com/ingunbi/vibe-coding-first-game/archive/8e109e6454d32aaa6bb0ddc2afdb851e4245bb50.zip)으로 같은 버전을 받을 수 있습니다. 복제 직후 `git diff --stat 8e109e6 HEAD`의 결과가 없거나 최상위 README만 다르면 게임 파일은 같습니다.
+책의 기준 커밋은 [2a6cf32](https://github.com/ingunbi/vibe-coding-first-game/commit/2a6cf32da222c44a508bb710a312d1debff0ea69)입니다. [기준 소스 ZIP](https://github.com/ingunbi/vibe-coding-first-game/archive/2a6cf32da222c44a508bb710a312d1debff0ea69.zip)으로 같은 버전을 받을 수 있습니다. 복제 직후 `git diff --stat 2a6cf32 HEAD`의 결과가 없거나 최상위 README만 다르면 게임 파일은 같습니다.
 
 - **ZIP**으로 받을 때는 상단 **Code → Download ZIP**을 누르고 압축을 모두 풉니다. Git 이력이 없으므로 커밋 확인은 생략합니다.
 - 이전 교정본의 95m 등대와 던전 군주가 필요하다면 [교체 전 소스](https://github.com/ingunbi/vibe-coding-first-game/tree/7ab6fe845270195e94062752cfd3f71c1bb5e4cd)를 엽니다. 블록 퍼즐은 같습니다.
