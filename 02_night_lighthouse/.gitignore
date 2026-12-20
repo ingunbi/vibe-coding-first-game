@@ -7,3 +7,8 @@ __pycache__/
 Thumbs.db
 *.tmp
 *.log
+
+/photos/
+/screens/
+/store_assets/
+/shots/

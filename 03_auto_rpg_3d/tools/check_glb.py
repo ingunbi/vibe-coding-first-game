@@ -13,7 +13,7 @@ from mathutils import Vector
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 GLB_DIR, OUT = ARGS[0], ARGS[1]
 os.makedirs(OUT, exist_ok=True)
-NAMES = ("hero", "skeleton_minion", "skeleton_warrior", "skeleton_mage", "skeleton_rogue", "dungeon_props")
+NAMES = ("dawn_hero", "dawn_minion", "dawn_rogue", "dawn_warrior", "dawn_mage", "dawn_captain", "dawn_boss")
 
 
 def load(name):
@@ -61,9 +61,10 @@ def shots(name, plan):
     look_at(cam, (0, 0.3, 1.0))
     cam.data.angle = math.radians(34)
     sc.camera = cam
+    cam.data.angle = math.radians(21)
     sc.render.engine = "BLENDER_EEVEE"
-    sc.render.resolution_x = 360
-    sc.render.resolution_y = 360
+    sc.render.resolution_x = 720
+    sc.render.resolution_y = 720
     try:
         sc.eevee.taa_render_samples = 16
     except Exception:
@@ -86,6 +87,6 @@ def shots(name, plan):
     print("SHOTS", name, [(n, len(f)) for n, f in plan])
 
 
-shots("hero", [("Attack", [0, 5, 8, 11, 20]), ("Run", [0, 4, 8, 12, 16]), ("Death", [0, 8, 14, 24])])
-shots("skeleton_mage", [("Cast", [0, 6, 14, 20]), ("Hit", [0, 3, 10]), ("Idle", [0, 24])])
+shots("dawn_hero", [("Attack", [0, 5, 8, 11, 20]), ("Run", [0, 4, 8, 12, 16]), ("Death", [0, 8, 14, 24])])
+shots("dawn_mage", [("Cast", [0, 6, 14, 20]), ("Hit", [0, 3, 10]), ("Idle", [0, 24])])
 print("CHECK DONE")

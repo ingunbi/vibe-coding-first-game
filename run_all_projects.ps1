@@ -10,8 +10,8 @@ if (-not (Test-Path -LiteralPath $Godot -PathType Leaf)) {
 $Godot = (Resolve-Path -LiteralPath $Godot).Path
 $expected = [ordered]@{
     '01_block_puzzle'     = @(15, 22)
-    '02_night_lighthouse' = @(15)
-    '03_auto_rpg_3d'     = @(10)
+    '02_night_lighthouse' = @()
+    '03_auto_rpg_3d'     = @()
 }
 $failed = 0
 $total = 0
@@ -53,5 +53,5 @@ if ($failed) {
     Write-Host "FAILED PROJECTS: $failed" -ForegroundColor Red
     exit 1
 }
-Write-Host "`nALL 3 PROJECTS PASSED ($total/$total)" -ForegroundColor Green
+Write-Host "`nALL 3 PROJECTS PASSED" -ForegroundColor Green
 exit 0

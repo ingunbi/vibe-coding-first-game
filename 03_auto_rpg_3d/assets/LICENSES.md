@@ -1,14 +1,12 @@
-# 3D 리소스 라이선스 장부 (`assets/LICENSES.md`)
+# 새벽의 기사 리소스 장부
 
-모든 3D 모델과 효과음은 외부 에셋을 사용하지 않고 자체 스크립트로 직접 생성했다.
+| 대상 | 제작·출처 | 적용 조건 |
+|---|---|---|
+| models/dawn_*.glb | 아이스큐브랩. tools/knights.py와 make_models.py로 만든 캐릭터 7종 | MIT |
+| hall.gd, aura.gd, ui.gd, sigil.svg | 아이스큐브랩. 공간, 효과, 사용자 인터페이스, 아이콘 | MIT |
+| sounds/*.wav | tools/generate_music.py로 합성한 효과음 16개와 배경음악 march.wav | MIT |
+| regular.ttf, bold.ttf | 네이버 나눔고딕 Regular, Bold | SIL OFL 1.1 |
 
-| 파일 경로 | 종류 | 제작 방식 / 출처 | 라이선스 | 비고 |
-|---|---|---|---|---|
-| `assets/models/hero.glb` | 3D 캐릭터 (검사, 뼈 13·동작 6) | `tools/make_models.py` (Blender 5.3) | 자체 제작 | 후보 C 얼굴이 보이는 검사 |
-| `assets/models/skeleton_minion.glb` | 3D 몬스터 (해골 병사) | `tools/make_models.py` (Blender 5.3) | 자체 제작 | 뼈 13·동작 6 |
-| `assets/models/skeleton_warrior.glb` | 3D 몬스터 (해골 전사) | `tools/make_models.py` (Blender 5.3) | 자체 제작 | 뼈 13·동작 6 |
-| `assets/models/skeleton_rogue.glb` | 3D 몬스터 (해골 도적) | `tools/make_models.py` (Blender 5.3) | 자체 제작 | 뼈 13·동작 6 |
-| `assets/models/skeleton_mage.glb` | 3D 몬스터 (해골 마법사) | `tools/make_models.py` (Blender 5.3) | 자체 제작 | 뼈 13·동작 6 |
-| `assets/models/dungeon_props.glb` | 3D 던전 방·소품 10종 | `tools/make_models.py` (Blender 5.3) | 자체 제작 | 바닥·벽·기둥·횃불·상자 등 |
-| `assets/audio/*.wav` (5종) | 전투·성장 효과음 (16-bit WAV) | `tools/generate_sfx.py` | 자체 제작 | slash, hit, coin, levelup, stage_clear |
-| 기본 UI 글꼴 | 글꼴 | Godot 4.8 내장 기본 글꼴 | MIT (Godot) | 외부 유료 폰트 미사용 |
+AI 코딩 도구를 이용해 게임 코드, 도형과 소리 생성 코드를 작성하고 실행 결과를 확인했습니다. 플레이 중 생성형 AI 서비스를 호출하지 않습니다.
+
+예제를 배포할 때는 저장소의 [LICENSE](../../LICENSE), 이 프로젝트의 [OFL.txt](../OFL.txt)와 [Godot-Notices.txt](../Godot-Notices.txt)를 함께 둡니다. 별도로 가져온 리소스에는 해당 배포 조건을 확인합니다.
