@@ -24,8 +24,11 @@ func shot(tag:String) -> void:
 func open_game(path:String) -> void:
 	g=load("res://main.tscn").instantiate()
 	g.save_path=path
+	# Replays advance faster than wall time. Keep the live mixer for manual play.
+	g.music.playback_enabled=false
 	g.set_physics_process(false)
 	root.add_child(g)
+	g.set_process_unhandled_input(false)
 	g.set_physics_process(false)
 	s=g.sim
 func start() -> void:
