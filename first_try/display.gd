@@ -67,14 +67,15 @@ func action(c,x,y,text):
 
 func cover(c):
     var bob = sin(c.t*2.5)
-    paper(c,57,69,491,355)
-    line(c,[156,132],[448,132],Color("a7c2c1"),1.8)
-    panel(c,198,111,210,38,18,IVORY)
-    label(c,303,138,"S K Y    M A I L",21,MINT,1)
-    label(c,303,224,"하늘 우편배달",63,Color("e8ce9f"),3)
-    label(c,303,219,"하늘 우편배달",63,INK,3)
-    label(c,303,278,"관문 8개를 지나 편지 8통을 모아요",22,INK,1)
-    action(c,302,346,"스페이스바로 출발")
+    paper(c,57,53,491,350)
+    line(c,[156,111],[448,111],Color("a7c2c1"),1.8)
+    panel(c,198,90,210,38,18,IVORY)
+    label(c,303,117,"S K Y    M A I L",21,MINT,1)
+    label(c,303,201,"하늘 우편배달",63,Color("e8ce9f"),3)
+    label(c,303,196,"하늘 우편배달",63,INK,3)
+    label(c,303,244,"관문 사이로 날아 편지를 모아요",22,INK,1)
+    label(c,303,280,"관문 하나에 1점   +   편지 한 통에 1점",19,NAVY)
+    action(c,302,332,"스페이스바로 출발")
     for i in 14:
         dot(c,572+i*8,242+sin(i*0.33+c.t)*9,2+i*0.33,Color(1,1,1,0.75))
     c.art.plane(c,Vector2(750,242+9*bob),-0.08+bob*0.025,c.t,3.05)
@@ -83,10 +84,10 @@ func cover(c):
     star(c,648,168,9,IVORY)
     star(c,812,124,13,PAPER)
     star(c,896,300,12,PAPER)
-    panel(c,591,369,312,46,23,INK)
-    label(c,747,399,"한 번 누를 때마다 위로!",20,PAPER,1)
-    panel(c,235,470,490,44,22,Color("153552ef"))
-    label(c,480,499,"Esc  일시정지    ·    R  재출발    ·    M  소리 " + ("켜기" if c.muted else "끄기"),18,PAPER)
+    panel(c,591,357,312,46,23,INK)
+    label(c,747,387,"최고 기록   %d점" % c.best if c.best>0 else "한 번 누를 때마다 위로!",20,PAPER,1)
+    panel(c,230,452,500,44,22,Color("153552ef"))
+    label(c,480,481,"Esc  일시정지    ·    R  재출발    ·    M  소리 " + ("켜기" if c.muted else "끄기"),18,PAPER)
 
 func post(c, x, edge, sign_y, idx):
     var bottom = sign_y > 0
@@ -106,9 +107,13 @@ func post(c, x, edge, sign_y, idx):
         dot(c,sx,13,3,INK)
     c.draw_set_transform(Vector2.ZERO)
     if bottom:
-        dot(c,x,edge+54,20,INK)
-        dot(c,x,edge+54,16,IVORY)
-        label(c,x,edge+61,str(idx+1),19,INK,1)
+        var badge_y = minf(edge+54, 515)
+        dot(c,x,badge_y,20,INK)
+        dot(c,x,badge_y,16,IVORY)
+        if idx<999:
+            label(c,x,badge_y+6,str(idx+1),19 if idx<99 else 14,INK,1)
+        else:
+            star(c,x,badge_y,11,RED)
 
 func gate(c,x,cy,i,collected):
     post(c,x,cy-c.GAP/2.0,-1,i)
@@ -133,26 +138,30 @@ func wake(c):
 
 func hud(c):
     panel(c,19,15,180,47,22,INK)
-    label(c,109,46,"관문   %d / 8" % c.passed,22,PAPER,1)
+    label(c,109,46,"관문   %d" % c.passed,22,PAPER,1)
     panel(c,210,15,180,47,22,INK)
     letter(c,243,38,0.6,-0.12)
-    label(c,316,46,"편지  %d / 8" % c.mail,19,PAPER)
-    panel(c,746,15,195,47,22,INK)
-    label(c,843,46,"최고 기록  %d점" % c.best,20,IVORY)
+    label(c,316,46,"편지  %d" % c.mail,21,PAPER,1)
+    panel(c,405,15,150,47,22,GOLD,INK,2)
+    label(c,480,47,"%d점" % (c.passed + c.mail),24,INK,1)
+    if c.t - c.mark_at < 1.35 and c.mode == c.Mode.PLAY:
+        panel(c,352,73,256,38,19,IVORY,INK,2)
+        label(c,480,99,"관문 %d개 통과!" % c.mark,18,MINT,1)
+    panel(c,723,15,218,47,22,INK)
+    label(c,832,46,"최고 기록  %d점" % c.best,20,IVORY)
     if c.muted:
-        label(c,681,46,"소리 끔",18,INK,1)
+        label(c,641,46,"소리 끔",18,INK,1)
 
 func result(c):
     c.draw_rect(Rect2(0,0,960,540),Color("0b254b67"))
     paper(c,266,87,520,360)
     var pause = c.mode == c.Mode.PAUSED
-    var won = c.mode == c.Mode.WON
-    label(c,526,171,"잠시 멈춤" if pause else ("배달 완료!" if won else "비행 종료"),42,INK,2)
-    label(c,526,217,"Esc를 눌러 계속 날아요" if pause else c.message,23,MINT if pause or won else RED,1)
+    label(c,526,171,"잠시 멈춤" if pause else "비행 종료",42,INK,2)
+    label(c,526,217,"Esc를 눌러 계속 날아요" if pause else c.message,23,MINT if pause else RED,1)
     line(c,[319,241],[732,241],Color("dac9a9"),2)
     label(c,526,283,"관문 %d개   +   편지 %d통   =   %d점" % [c.passed,c.mail,c.passed+c.mail],23,INK,1)
     if not pause:
-        label(c,526,325,"최고 기록   %d점" % c.best,20,NAVY)
+        label(c,526,325,("신기록!    %d점" if c.new_best else "최고 기록    %d점") % c.best,20,RED if c.new_best else NAVY,1)
     else:
         label(c,526,325,"R   처음부터 다시 시작",19,NAVY)
     action(c,526,381,"스페이스바로 계속" if pause else "스페이스바로 재도전")
