@@ -2,14 +2,26 @@
 
 김인권 지음 · 아이스큐브랩 | Godot과 Claude Code로 배우는 1인 게임 개발
 
+## 1부 · 하늘 우편배달
+
+[**하늘 우편배달 ZIP 내려받기**](https://raw.githubusercontent.com/ingunbi/vibe-coding-first-game/main/first_try.zip)　·　[소스 코드와 조작법](first_try/)　·　[미니게임과 본편 세 게임 모두 받기](https://github.com/ingunbi/vibe-coding-first-game/archive/refs/heads/main.zip)
+
+1. ZIP을 모두 풀고 `project.godot`이 바로 들어 있는 `first_try` 폴더를 찾습니다. 책처럼 따라 하려면 이 폴더를 `C:\projects` 안에 복사합니다. 이미 작업한 폴더와 섞지 마세요.
+2. [Godot 4.8 표준판](https://godotengine.org/download/archive/4.8-stable/)에서 **가져오기**를 누르고 `first_try/project.godot`을 고릅니다. 편집기가 열리면 F5를 누르세요.
+3. 스페이스바로 출발하고 한 번씩 눌러 고도를 맞춥니다. 관문 여덟 개를 지나면 도착합니다. 편지도 여덟 통 모으면 16점입니다. R로 재출발하고 Esc로 잠시 멈춥니다.
+4. 게임을 닫고 `main.gd`의 `const GAP := 200.0`을 `const GAP := 280.0`으로 바꿔 저장한 뒤 다시 실행해 보세요. 위아래가 각각 40픽셀씩 넓어집니다.
+
+저장소 전체를 받았다면 `first_try` 폴더를 바로 사용하세요. 옆에 있는 `first_try.zip`은 미니게임만 따로 받을 때 쓰는 파일입니다.
+
 ## 책 41쪽의 실습 기준
 
-책의 기준 커밋은 [2a6cf32](https://github.com/ingunbi/vibe-coding-first-game/commit/2a6cf32da222c44a508bb710a312d1debff0ea69)입니다. [기준 소스 ZIP](https://github.com/ingunbi/vibe-coding-first-game/archive/2a6cf32da222c44a508bb710a312d1debff0ea69.zip)으로 같은 버전을 받을 수 있습니다. 복제 직후 `git diff --stat 2a6cf32 HEAD`의 결과가 없거나 최상위 README만 다르면 게임 파일은 같습니다.
+책의 기준 커밋은 [d073290](https://github.com/ingunbi/vibe-coding-first-game/commit/d073290e38db6fba68d40b8c6d7e4d3cbaa25c9f)입니다. [기준 소스 ZIP](https://github.com/ingunbi/vibe-coding-first-game/archive/d073290e38db6fba68d40b8c6d7e4d3cbaa25c9f.zip)에도 미니게임과 본편 세 게임이 들어 있습니다. 복제 직후 `git diff --stat d073290 HEAD`의 결과가 없거나 최상위 README만 다르면 게임 파일은 같습니다.
 
 - **ZIP**으로 받을 때는 상단 **Code → Download ZIP**을 누르고 압축을 모두 풉니다. Git 이력이 없으므로 커밋 확인은 생략합니다.
+- 이전 41쪽의 `2a6cf32`를 보시는 분은 [당시의 본편 세 게임](https://github.com/ingunbi/vibe-coding-first-game/tree/2a6cf32da222c44a508bb710a312d1debff0ea69)도 받을 수 있습니다. 세 게임의 코드는 그대로입니다.
 - 이전 교정본의 95m 등대와 던전 군주가 필요하다면 [교체 전 소스](https://github.com/ingunbi/vibe-coding-first-game/tree/7ab6fe845270195e94062752cfd3f71c1bb5e4cd)를 엽니다. 블록 퍼즐은 같습니다.
 
-## 첫 실행
+## 본편 세 게임 실행하기
 
 Godot 4.8 표준판에서 아래 폴더의 project.godot을 불러와 F5를 누릅니다. 완성본은 AI 계정 없이 실행됩니다. 원본은 보관하고 직접 수정할 때는 별도 폴더에 복사합니다.
 
@@ -23,7 +35,7 @@ Godot 4.8 표준판에서 아래 폴더의 project.godot을 불러와 F5를 누�
 
 ## 세 프로젝트 한 번에 검사하기
 
-세 게임 폴더와 run_all_projects.ps1이 함께 보이는 폴더에서 PowerShell을 엽니다. 경로는 실제 설치 위치로 바꿉니다.
+`run_all_projects.ps1`은 본편 세 게임만 검사합니다. 미니게임은 위의 순서로 직접 실행합니다. 검사 파일이 있는 폴더에서 PowerShell을 엽니다. 경로는 실제 설치 위치로 바꿉니다.
 
 ~~~powershell
 $Godot = 'C:\tools\godot\Godot_v4.8-stable_win64_console.exe'
@@ -36,4 +48,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run_all_projects.ps1 -Godo
 
 ## 라이선스
 
-예제 코드와 직접 제작한 게임 리소스는 [MIT](LICENSE)로 제공합니다. 포함된 글꼴은 SIL OFL 1.1입니다. [등대](02_night_lighthouse/assets/LICENSES.md)와 [기사](03_auto_rpg_3d/assets/LICENSES.md)의 리소스 장부에서 별도 고지 조건을 확인하세요.
+예제 코드와 직접 제작한 게임 리소스는 [MIT](LICENSE)로 제공합니다. 포함된 글꼴은 SIL OFL 1.1입니다. [하늘 우편배달의 글꼴 고지](first_try/OFL.txt)를 함께 확인하세요. [등대](02_night_lighthouse/assets/LICENSES.md)와 [기사](03_auto_rpg_3d/assets/LICENSES.md)의 리소스 장부에서 별도 고지 조건을 확인하세요.
