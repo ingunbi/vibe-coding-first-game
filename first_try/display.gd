@@ -86,8 +86,8 @@ func cover(c):
     star(c,896,300,12,PAPER)
     panel(c,591,357,312,46,23,INK)
     label(c,747,387,"최고 기록   %d점" % c.best if c.best>0 else "한 번 누를 때마다 위로!",20,PAPER,1)
-    panel(c,230,452,500,44,22,Color("153552ef"))
-    label(c,480,481,"Esc  일시정지    ·    R  재출발    ·    M  소리 " + ("켜기" if c.muted else "끄기"),18,PAPER)
+    panel(c,157,450,646,48,22,Color("153552ef"))
+    label(c,480,482,"Esc  일시정지    ·    R  재출발    ·    F11  전체 화면    ·    M  소리 " + ("켜기" if c.muted else "끄기"),18,PAPER)
 
 func post(c, x, edge, sign_y, idx):
     var bottom = sign_y > 0
@@ -115,9 +115,9 @@ func post(c, x, edge, sign_y, idx):
         else:
             star(c,x,badge_y,11,RED)
 
-func gate(c,x,cy,i,collected):
-    post(c,x,cy-c.GAP/2.0,-1,i)
-    post(c,x,cy+c.GAP/2.0,1,i)
+func gate(c,x,cy,gap,i,collected):
+    post(c,x,cy-gap/2.0,-1,i)
+    post(c,x,cy+gap/2.0,1,i)
     if not collected:
         var wave = sin(c.t*5.5+i)
         dot(c,x,cy,31+wave*2,Color("fffac45a"))
@@ -145,11 +145,12 @@ func hud(c):
     panel(c,405,15,150,47,22,GOLD,INK,2)
     label(c,480,47,"%d점" % (c.passed + c.mail),24,INK,1)
     if c.t - c.mark_at < 1.35 and c.mode == c.Mode.PLAY:
-        panel(c,352,73,256,38,19,IVORY,INK,2)
-        label(c,480,99,"관문 %d개 통과!" % c.mark,18,MINT,1)
+        panel(c,563,16,151,45,22,IVORY,INK,2)
+        label(c,639,45,"%d개 통과!" % c.mark,18,MINT,1)
     panel(c,723,15,218,47,22,INK)
     label(c,832,46,"최고 기록  %d점" % c.best,20,IVORY)
-    if c.muted:
+    if c.muted and (c.t - c.mark_at >= 1.35 or c.mode != c.Mode.PLAY):
+        panel(c,575,16,130,45,22,IVORY,INK,2)
         label(c,641,46,"소리 끔",18,INK,1)
 
 func result(c):

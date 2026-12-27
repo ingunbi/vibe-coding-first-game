@@ -1,15 +1,17 @@
 extends Node2D
 
-# 관문의 위아래 기둥 사이 거리와 초당 이동 거리 (픽셀)
-const GAP := 280.0
-const SPEED := 175.0
-const GRAVITY := 900.0
-const LIFT := -300.0
+# 첫 관문은 매번 같고, 다음부터는 기둥 사이가 조금씩 달라진다.
+const FIRST_GAP := 202
+const MIN_GAP := 148
+const MAX_GAP := 174
+const SPEED := 210.0
+const GRAVITY := 1440.0
+const LIFT := -408.0
 # 초반에는 정해진 순서로 관문을 배치하고, 이후에는 높이를 무작위로 정한다.
-const ROUTE := [276, 210, 301, 232, 193, 272, 334, 242]
+const ROUTE := [276, 172, 291]
 const X := 193.0
 const FIRST := 508.0
-const STEP := 332.0
+const STEP := 308.0
 const HALF_WIDTH := 34.0
 const BODY := Vector2(24, 15)
 enum Mode { TITLE, PLAY, PAUSED, LOST }
@@ -20,6 +22,7 @@ var new_best := false
 var previous_best := 0
 var rng := RandomNumberGenerator.new()
 var centers := {}
+var gaps := {}
 var last_center := 0
 var next_index := 0
 var mark := 0
@@ -51,6 +54,14 @@ func _ready() -> void:
     muted = bool(records.get_value("settings", "muted", false))
     best = int(records.get_value("best", "score", records.get_value("best", "2", 0)))
     get_window().title = "하늘 우편배달"
+    # PC 창의 가로세로 비율을 유지하고, 작은 화면에서도 제목 표시줄을 남긴다.
+    if OS.has_feature("windows") and not OS.has_feature("editor"):
+        var win := get_window()
+        var area := DisplayServer.screen_get_usable_rect(win.current_screen)
+        var fit := mini(80, mini((area.size.y - 76) / 9, (area.size.x - 48) / 16))
+        if fit > 0:
+            win.size = Vector2i(16, 9) * fit
+            win.position = area.position + (area.size - win.size) / 2
 
 func save_record() -> void:
     best = maxi(best, passed + mail)
@@ -67,16 +78,25 @@ func fill_route() -> void:
         if next_index < ROUTE.size():
             last_center = ROUTE[next_index]
         else:
-            # 연달아 나오는 두 관문의 중심 높이 차이를 80픽셀 이내로 제한한다.
-            var lo := maxi(193, last_center - 80)
-            var hi := mini(334, last_center + 80)
-            var h := rng.randi_range(lo, hi)
-            if absi(h - last_center) < 26:
-                h = hi if last_center < 264 else lo
-            last_center = h
+            # 기둥을 빠져나온 뒤 오르내릴 수 있는 거리 안에서 높이를 정한다.
+            var up := mini(125, last_center - 165)
+            var down := mini(125, 344 - last_center)
+            if down < 65 or (up >= 65 and rng.randi_range(0, 1) == 0):
+                last_center -= rng.randi_range(65, up)
+            else:
+                last_center += rng.randi_range(65, down)
+        # 관문이 보이기 전에 한 번만 정한다. 높이가 크게 바뀌면 여유를 준다.
+        var opening := FIRST_GAP
+        if next_index > 0:
+            var steep := absi(last_center - int(centers[next_index - 1])) >= 105
+            var narrow := int(gaps[next_index - 1]) < 156
+            var minimum := 162 if steep or narrow else MIN_GAP
+            opening = rng.randi_range(minimum, MAX_GAP)
+        gaps[next_index] = opening
         centers[next_index] = last_center
         next_index += 1
     centers.erase(passed - 2)
+    gaps.erase(passed - 2)
     taken.erase(passed - 2)
 
 func sound(key: String) -> void:
@@ -88,6 +108,9 @@ func _input(event: InputEvent) -> void:
         match event.keycode:
             KEY_SPACE: tap()
             KEY_R: launch()
+            KEY_F11:
+                var win := get_window()
+                win.mode = Window.MODE_WINDOWED if win.mode == Window.MODE_FULLSCREEN else Window.MODE_FULLSCREEN
             KEY_M:
                 muted = not muted
                 records.set_value("settings", "muted", muted)
@@ -124,6 +147,7 @@ func launch() -> void:
     mark_at = -99.0
     next_index = 0
     centers.clear()
+    gaps.clear()
     taken.clear()
     fill_route()
     sparks.clear()
@@ -175,7 +199,7 @@ func _physics_process(delta: float) -> void:
             break
         var dy: float = absf(y - centers[i])
         if dx >= -HALF_WIDTH - BODY.x:
-            if dy + BODY.y >= GAP / 2.0:
+            if dy + BODY.y >= gaps[i] / 2.0:
                 finish("%d번 관문에 부딪혔어요" % (i + 1))
                 return
             if not taken.has(i) and absf(dx) <= 30.0 and dy <= 35.0:
@@ -200,7 +224,7 @@ func _draw() -> void:
     for i in range(maxi(0, passed - 1), next_index):
         var gx := gate_x(i)
         if gx > -45 and gx < 1006:
-            ui.gate(self, gx, centers[i], i, taken.has(i))
+            ui.gate(self, gx, centers[i], gaps[i], i, taken.has(i))
     ui.wake(self)
     art.plane(self, Vector2(X, y), clampf(vy / 1200, -0.26, 0.39), t)
     ui.hud(self)
