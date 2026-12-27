@@ -8,14 +8,14 @@
 
 1. ZIP을 모두 풀고 `project.godot`이 바로 들어 있는 `first_try` 폴더를 찾습니다. 책처럼 따라 하려면 이 폴더를 `C:\projects` 안에 복사합니다. 이미 작업한 폴더와 섞지 마세요.
 2. [Godot 4.8 표준판](https://godotengine.org/download/archive/4.8-stable/)에서 **가져오기**를 누르고 `first_try/project.godot`을 고릅니다. 편집기가 열리면 F5를 누르세요.
-3. 스페이스바를 짧게 눌러 출발합니다. 비행기가 내려올 때마다 다시 눌러 280픽셀 간격의 위아래 기둥 사이로 날아 보세요. 관문은 끝없이 이어집니다. 관문을 지나면 1점, 편지를 받으면 1점이 추가됩니다. 편지를 놓쳐도 비행은 계속되고, 최고 기록은 게임을 닫아도 남습니다.
-4. 책의 속도 실험을 하려면 게임을 닫고 `main.gd`의 `const SPEED := 175.0`을 `const SPEED := 140.0`으로 바꿔 저장하세요. 다시 켜면 관문과 편지가 더 천천히 다가옵니다. 비교가 끝나면 `175.0`으로 되돌리고 저장하세요.
+3. 가로 화면에서 스페이스바나 마우스 왼쪽 버튼을 짧게 눌러 출발합니다. 첫 관문을 빠져나오면 두 번째 편지는 위에, 세 번째는 아래에 있습니다. 기둥 사이는 처음에 202픽셀, 이후에는 148~174픽셀입니다. 관문과 편지는 각각 1점입니다. 편지를 놓쳐도 계속 날 수 있고 최고 기록은 게임을 닫아도 남습니다. Esc로 멈추고 R로 다시 출발합니다. F11로 전체 화면을 전환합니다.
+4. 책의 속도 실험은 게임을 닫고 `main.gd`의 `const SPEED := 210.0`을 `const SPEED := 160.0`으로 바꿔 저장한 뒤 다시 실행합니다. 첫 관문을 비교해 보고 `210.0`으로 되돌린 다음 저장하세요.
 
 저장소 전체를 받았다면 `first_try` 폴더를 바로 사용하세요. 옆에 있는 `first_try.zip`은 미니게임만 따로 받을 때 쓰는 파일입니다.
 
 ## 책 41쪽의 실습 기준
 
-책의 기준 커밋은 [a14e8d9](https://github.com/ingunbi/vibe-coding-first-game/commit/a14e8d9b3cf0d3c5e9eaca74cf95b6dd6b2f01b2)입니다. [기준 소스 ZIP](https://github.com/ingunbi/vibe-coding-first-game/archive/a14e8d9b3cf0d3c5e9eaca74cf95b6dd6b2f01b2.zip)에도 미니게임과 본편 세 게임이 들어 있습니다. 복제 직후 `git diff --stat a14e8d9 HEAD`의 결과가 없거나 최상위 README만 다르면 게임 파일은 같습니다.
+책의 기준 커밋은 [6e579be](https://github.com/ingunbi/vibe-coding-first-game/commit/6e579be2525b7c6bec16a3eb36334636aa183a4a)입니다. [기준 소스 ZIP](https://github.com/ingunbi/vibe-coding-first-game/archive/6e579be2525b7c6bec16a3eb36334636aa183a4a.zip)에도 미니게임과 본편 세 게임이 들어 있습니다. 복제 직후 `git diff --stat 6e579be HEAD`의 결과가 없거나 최상위 README만 다르면 게임 파일은 같습니다.
 
 - **ZIP**으로 받을 때는 상단 **Code → Download ZIP**을 누르고 압축을 모두 풉니다. Git 이력이 없으므로 커밋 확인은 생략합니다.
 - 이전 41쪽의 `2a6cf32`를 보시는 분은 [당시의 본편 세 게임](https://github.com/ingunbi/vibe-coding-first-game/tree/2a6cf32da222c44a508bb710a312d1debff0ea69)도 받을 수 있습니다. 세 게임의 코드는 그대로입니다.
