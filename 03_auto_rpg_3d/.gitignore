@@ -9,6 +9,8 @@ Thumbs.db
 *.log
 
 /photos/
-/screens/
-/store_assets/
+/screens/*
+!/screens/.gdignore
+/store_assets/*
+!/store_assets/.gdignore
 /shots/

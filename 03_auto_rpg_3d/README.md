@@ -35,3 +35,23 @@ python tools/generate_music.py ../proof/sounds
 ~~~
 
 Windows Desktop 프리셋은 EXE와 PCK를 따로 만듭니다. 빌드에 두 파일과 고지 문서를 함께 넣으세요. [리소스 장부](assets/LICENSES.md)
+
+## 상점 이미지와 게임 빌드
+
+실제 플레이 화면은 `screens/`에, `capsule.py`로 자른 캡슐 시안은 `store_assets/`에 둡니다. 두 폴더에 들어 있는 빈 `.gdignore` 파일은 그대로 두세요. Godot이 이 폴더를 건너뛰어 상점 이미지가 게임에 포함되지 않습니다. `.gitignore`는 Git에 기록할 파일만 정합니다.
+
+이전 ZIP으로 시작했다면 게임을 닫고 `03_auto_rpg_3d`에서 다음 명령을 실행하세요. 기존 사진은 그대로 두고 없는 폴더와 파일만 만듭니다.
+
+~~~powershell
+foreach ($dir in 'screens', 'store_assets') {
+    if (-not (Test-Path -LiteralPath $dir)) {
+        New-Item -ItemType Directory -Path $dir | Out-Null
+    }
+    $marker = Join-Path $dir '.gdignore'
+    if (-not (Test-Path -LiteralPath $marker)) {
+        New-Item -ItemType File -Path $marker | Out-Null
+    }
+}
+~~~
+
+게임을 다시 내보낼 때 출력 기록에 `res://screens/`와 `res://store_assets/`가 없는지 확인하세요. 이미 만든 PCK에는 변경이 반영되지 않으므로 EXE와 PCK를 새로 내보냅니다.
