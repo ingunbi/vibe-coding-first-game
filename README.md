@@ -15,9 +15,10 @@
 
 ## 책 41쪽의 실습 기준
 
-책의 기준 커밋은 [6e579be](https://github.com/ingunbi/vibe-coding-first-game/commit/6e579be2525b7c6bec16a3eb36334636aa183a4a)입니다. [기준 소스 ZIP](https://github.com/ingunbi/vibe-coding-first-game/archive/6e579be2525b7c6bec16a3eb36334636aa183a4a.zip)에도 미니게임과 본편 세 게임이 들어 있습니다. 복제 직후 `git diff --stat 6e579be HEAD`의 결과가 없거나 최상위 README만 다르면 게임 파일은 같습니다.
+책의 기준 커밋은 [c0b8406](https://github.com/ingunbi/vibe-coding-first-game/commit/c0b8406ce009b693aa7f72118a7eab12000c0eb3)입니다. [기준 소스 ZIP](https://github.com/ingunbi/vibe-coding-first-game/archive/c0b8406ce009b693aa7f72118a7eab12000c0eb3.zip)에도 미니게임과 본편 세 게임이 들어 있습니다. 복제 직후 `git diff --stat c0b8406 HEAD`의 결과가 없거나 최상위 README만 다르면 게임 파일은 같습니다.
 
 - **ZIP**으로 받을 때는 상단 **Code → Download ZIP**을 누르고 압축을 모두 풉니다. Git 이력이 없으므로 커밋 확인은 생략합니다.
+- 이전 실습본(`6e579be`)을 쓰고 있다면 새로 시작할 필요가 없습니다. [상점 이미지와 게임 빌드](03_auto_rpg_3d/README.md#상점-이미지와-게임-빌드)의 안내대로 `screens`와 `store_assets`에 빈 `.gdignore` 파일을 하나씩 넣으세요. 이번 자료에는 두 파일이 들어 있습니다.
 - 이전 41쪽의 `2a6cf32`를 보시는 분은 [당시의 본편 세 게임](https://github.com/ingunbi/vibe-coding-first-game/tree/2a6cf32da222c44a508bb710a312d1debff0ea69)도 받을 수 있습니다. 세 게임의 코드는 그대로입니다.
 - 이전 교정본의 95m 등대와 던전 군주가 필요하다면 [교체 전 소스](https://github.com/ingunbi/vibe-coding-first-game/tree/7ab6fe845270195e94062752cfd3f71c1bb5e4cd)를 엽니다. 블록 퍼즐은 같습니다.
 
